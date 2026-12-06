@@ -1,0 +1,189 @@
+!
+
+!
+version 16.9
+no service timestamps debug uptime
+no service timestamps log uptime
+platform qfp utilization monitor load 80
+no platform punt-keepalive disable-kernel-core
+platform console serial
+!
+hostname CSR1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+clock timezone IST 5 30
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+login on-success log
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+! 
+! 
+! 
+! 
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-3354611139
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-3354611139
+ revocation-check none
+ rsakeypair TP-self-signed-3354611139
+!
+!
+crypto pki certificate chain TP-self-signed-3354611139
+ certificate self-signed 01
+  30820330 30820218 A0030201 02020101 300D0609 2A864886 F70D0101 05050030 
+  31312F30 2D060355 04031326 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 33333534 36313131 3339301E 170D3236 31313232 31333434 
+  33305A17 0D333030 31303130 30303030 305A3031 312F302D 06035504 03132649 
+  4F532D53 656C662D 5369676E 65642D43 65727469 66696361 74652D33 33353436 
+  31313133 39308201 22300D06 092A8648 86F70D01 01010500 0382010F 00308201 
+  0A028201 0100BFD0 8EA92A2F 3F760026 5D07F7FD 570E0A9A 9EFBBBF1 E0D12639 
+  D328C19D C13E518E 800FE887 C2264142 B70F4762 46DCA8F1 D4F0287E 0E50EAD5 
+  0F8CDAB3 A0E67C66 7B721D45 E13CFDD6 E46E1E20 6D937ECC 7CA7463A 185933BE 
+  C5C64E9A E623FC85 92E12B16 CF6AF927 30E635AD 16166876 2711887F 1401A35D 
+  06D64694 BF8D232C 93C91F47 7BE3D199 746D7A35 B0133B1C 05DB2303 2BA80A2F 
+  8AA3048B 3DD59633 35ABA479 1237F448 BFB88C9F 1171A4CB 66A1EAB8 7031140C 
+  F94D61EA 3F6BA15D B87A46C8 F7A23AC6 685DA3B0 C47D4A2A 77CEE108 A86DD7C7 
+  0FD98D7D 54742C44 332802DF DA447CFC F4EB98C6 DC1E1B13 35B1575D 07AF5639 
+  F70BC503 F6DD0203 010001A3 53305130 0F060355 1D130101 FF040530 030101FF 
+  301F0603 551D2304 18301680 14792D2F CE45D6DB DE34EB17 99708450 881A9F69 
+  33301D06 03551D0E 04160414 792D2FCE 45D6DBDE 34EB1799 70845088 1A9F6933 
+  300D0609 2A864886 F70D0101 05050003 82010100 04C47122 17977CD9 6108990B 
+  164FA6A6 8CE470BC C5539F76 83BDC8B1 8F3BFAEA F3A48C18 D2D04D6D 3762D626 
+  BF5FB629 8F2E51C0 C1206411 785A4DF6 288D7F62 5CAA2BC6 0F35BE7F 350CCD03 
+  B71924D2 A52C5223 4C6A4204 E58DF9C0 773B031B F88C67AF 39351339 FAF2BB7F 
+  65A33DD0 F0270DA0 6709B4FD 2E88C516 2D748062 7DA34552 47616120 B067C3E1 
+  26839892 6394D6C4 A579D97D E6A93EA9 5CFDAFF0 2E914C76 A8201BEB EE6EC5CA 
+  EB7EC51A B50BCE8D 26FB9E3C DC0262AA 9429CA05 E547C776 9DA78572 ECEC460E 
+  0F5821CC 6DA8511F A53F7852 FDF45B56 2F1D14E0 6A222CA8 EF544944 48C20975 
+  F68EC3D5 5187F309 DCD15553 135DC75C 0B0650B9
+  	quit
+!
+!
+!
+!
+!
+!
+!
+!
+license udi pid CSR1000V sn 9QCX82RLJBE
+no license smart enable
+diagnostic bootup level minimal
+!
+spanning-tree extend system-id
+!
+!
+!
+username cisco privilege 15 secret 5 $1$MpJU$3iBJNEygHJNFGc.ZX8xme.
+!
+redundancy
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface GigabitEthernet1
+ ip address 192.168.37.143 255.255.255.0
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+interface GigabitEthernet2
+ no ip address
+ shutdown
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+interface GigabitEthernet3
+ no ip address
+ shutdown
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+interface GigabitEthernet4
+ no ip address
+ shutdown
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+ip forward-protocol nd
+ip http server
+ip http authentication local
+ip http secure-server
+ip http client source-interface GigabitEthernet1
+ip route 0.0.0.0 0.0.0.0 192.168.37.2
+!
+ip ssh version 2
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+line con 0
+ stopbits 1
+line vty 0 4
+ login local
+ transport input all
+!
+ntp server 129.6.15.32
+ntp server time.google.com
+ntp server 132.163.96.5
+!
+!
+!
+!
+!
+end

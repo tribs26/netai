@@ -1,0 +1,27 @@
+hostname nxos1
+
+feature bgp
+feature interface-vlan
+feature scp-server
+
+vlan 10
+  name USERS
+
+vlan 20
+  name SERVERS
+
+interface loopback0
+  description Router_ID
+  ip address 1.1.1.1/32
+
+interface loopback11
+  description Management_Loopback
+  ip address 99.99.99.99/32
+
+interface Ethernet1/2
+  switchport
+  switchport access vlan 10
+  no shutdown
+
+router bgp 65001
+  router-id 1.1.1.1
